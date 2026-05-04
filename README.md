@@ -1,111 +1,115 @@
-═══════════════════════════════════════════════════════════════
-    STRUCTURE DU PROJET - SDIA ENSET SPRING MVC
-═══════════════════════════════════════════════════════════════
+# SDIA Enset Spring MVC
 
-📁 Structure des packages:
-─────────────────────────
+Application Spring Boot MVC avec Spring Security et Thymeleaf pour la gestion de produits.
 
+## 📁 Structure du Projet
+
+```
 net.kaoutar.sdiaensetspringmvc/
-├── SdiaEnsetSpringMvcApplication.java (classe principale)
-│
+├── SdiaEnsetSpringMvcApplication.java
 ├── entities/
 │   └── Product.java
-│
 ├── repsoitory/
 │   └── ProductRepository.java
-│
 ├── web/
 │   └── ProductController.java
-│
 └── sec/
     └── SecurityConfig.java
+```
 
+## 🔧 Dépendances Principales
 
-📋 Description des classes:
-──────────────────────────
+- Spring Boot Starter Web
+- Spring Boot Starter Data JPA
+- Spring Boot Starter Security
+- Spring Boot Starter Thymeleaf
+- Lombok
+- H2 Database (ou autre)
+- Jakarta Validation
 
-1. SdiaEnsetSpringMvcApplication.java
-   - Classe principale Spring Boot
-   - Initialise les données de test avec CommandLineRunner
-   - Crée 3 produits d'exemple au démarrage
+## 👥 Utilisateurs Par Défaut
 
-2. Product.java (dans entities/)
-   - Entité JPA
-   - Attributs: id, name, price, quantity
-   - Validations: NotEmpty, Size, Min
-   - Utilise Lombok pour les getters/setters/constructeurs
+| Username | Password | Rôles |
+|----------|----------|-------|
+| user1 | 1234 | USER |
+| user2 | 1234 | USER |
+| admin | 1234 | USER, ADMIN |
 
-3. ProductRepository.java (dans repsoitory/)
-   - Interface Repository JPA
-   - Hérite de JpaRepository<Product, Long>
-   - Fournit les opérations CRUD de base
+## 🛣️ Endpoints
 
-4. ProductController.java (dans web/)
-   - Contrôleur MVC Spring
-   - Endpoints:
-     • GET  /user/index         - Liste les produits (ROLE_USER)
-     • GET  /                   - Redirection vers /user/index
-     • GET  /admin/newProduct   - Formulaire création (ROLE_ADMIN)
-     • POST /admin/saveProduct  - Sauvegarde produit (ROLE_ADMIN)
-     • POST /admin/delete       - Supprime produit (ROLE_ADMIN)
-     • GET  /login              - Page de connexion
-     • GET  /logout             - Déconnexion
-     • GET  /notAuthorized      - Page erreur accès refusé
+| Méthode | URL | Rôle | Description |
+|---------|-----|------|-------------|
+| GET | `/` | - | Redirection vers /user/index |
+| GET | `/user/index` | USER | Liste des produits |
+| GET | `/admin/newProduct` | ADMIN | Formulaire création produit |
+| POST | `/admin/saveProduct` | ADMIN | Enregistrer produit |
+| POST | `/admin/delete` | ADMIN | Supprimer produit |
+| GET | `/login` | - | Page connexion |
+| GET | `/logout` | - | Déconnexion |
+| GET | `/notAuthorized` | - | Erreur accès refusé |
 
-5. SecurityConfig.java (dans sec/)
-   - Configuration Spring Security
-   - Utilisateurs en mémoire:
-     • user1 / 1234 (ROLE_USER)
-     • user2 / 1234 (ROLE_USER)
-     • admin / 1234 (ROLE_USER, ROLE_ADMIN)
-   - Authentification par formulaire
-   - Protection CSRF activée
-   - Annotation @PreAuthorize pour sécurité au niveau méthode
+## 📊 Modèle de Données
 
+### Product
 
-🔐 Configuration de sécurité:
-────────────────────────────
+```java
+@Entity
+public class Product {
+    @Id @GeneratedValue
+    private Long id;
+    
+    @NotEmpty
+    @Size(min = 3, max = 50)
+    private String name;
+    
+    @Min(0)
+    private double price;
+    
+    @Min(1)
+    private double quantity;
+}
+```
 
-- PasswordEncoder: BCryptPasswordEncoder
-- UserDetailsManager: InMemoryUserDetailsManager
-- AuthorizeHttpRequests: 
-  • /public/** - Accès public
-  • /webjars/** - Accès public
-  • Autres - Authentification requise
-- AccessDenied: Redirection vers /notAuthorized
+## 🔐 Configuration Sécurité
 
+- **PasswordEncoder**: BCryptPasswordEncoder
+- **UserDetails**: InMemoryUserDetailsManager
+- **Authentification**: Form-based login
+- **CSRF**: Activé
+- **Autorisation**: Basée sur les rôles (@PreAuthorize)
 
-📝 Dépendances requises (dans pom.xml):
-──────────────────────────────────────
+## ⚙️ Configuration application.properties
 
-- spring-boot-starter-web
-- spring-boot-starter-data-jpa
-- spring-boot-starter-security
-- spring-boot-starter-thymeleaf
-- thymeleaf-extras-spring-security6
-- lombok
-- jakarta.persistence-api
-- jakarta.validation-api
-- spring-security-config
-- h2database (ou autre BD)
+```properties
+spring.jpa.hibernate.ddl-auto=update
+spring.datasource.url=jdbc:h2:mem:testdb
+spring.datasource.driverClassName=org.h2.Driver
+spring.h2.console.enabled=true
+spring.application.name=sdia-enset-spring-mvc
+server.port=8080
+```
 
+## 📄 Templates Requis
 
-Utilisation:
-──────────────
+Créer les fichiers Thymeleaf dans `src/main/resources/templates/`:
 
-1. Placer les fichiers dans leur package respectif
-2. Créer les dossiers templates/ avec:
-   - products.html (liste des produits)
-   - new-product.html (formulaire création)
-   - login.html (page connexion)
-   - notAuthorized.html (erreur accès)
-3. Configurer application.properties:
-   spring.jpa.hibernate.ddl-auto=update
-   spring.datasource.url=jdbc:h2:mem:testdb
-   spring.datasource.driverClassName=org.h2.Driver
-   spring.h2.console.enabled=true
+- `products.html` - Liste des produits
+- `new-product.html` - Formulaire création produit
+- `login.html` - Page d'authentification
+- `notAuthorized.html` - Page erreur accès refusé
 
-4. Lancer l'application
+## Démarrage
 
+```bash
+# Compiler et lancer
+mvn spring-boot:run
 
-═══════════════════════════════════════════════════════════════
+# L'application démarre avec 3 produits d'exemple
+```
+
+## 📝 Notes Importantes
+
+- Les utilisateurs et mots de passe sont stockés en mémoire
+- La base de données H2 se réinitialise à chaque redémarrage
+- Les validations sont appliquées au niveau entité
+- La sécurité est gérée au niveau contrôleur (@PreAuthorize)
