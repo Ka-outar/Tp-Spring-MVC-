@@ -1,4 +1,4 @@
-package com.example.sdiaensetspringmvc.web;
+package com.example.sdiaensetspringmvc.repository;
 
 import com.example.sdiaensetspringmvc.entities.Product;
 import org.springframework.data.domain.Page;

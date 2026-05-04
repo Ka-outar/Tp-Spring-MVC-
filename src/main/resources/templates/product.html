@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      layout:decorate="template1">
+<body>
+<div layout:fragment="content">
+    <div class="card">
+        <div class="card-header">Liste des Produits</div>
+        <div class="card-body">
+            <form method="get" th:action="@{/user/index}" class="row g-3 mb-3">
+                <div class="col-auto">
+                    <input type="text" name="keyword" class="form-control" th:value="${keyword}" placeholder="Mot-clé">
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-primary">Chercher</button>
+                </div>
+            </form>
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>ID</th><th>Nom</th><th>Prix</th><th>Quantité</th>
+                    <th sec:authorize="hasRole('ADMIN')">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="p : ${productList}">
+                    <td th:text="${p.id}"></td>
+                    <td th:text="${p.name}"></td>
+                    <td th:text="${p.price}"></td>
+                    <td th:text="${p.quantity}"></td>
+                    <td sec:authorize="hasRole('ADMIN')">
+                        <a onclick="return confirm('Etes-vous sûr ?')" class="btn btn-danger btn-sm"
+                           th:href="@{/admin/delete(id=${p.id}, keyword=${keyword}, page=${currentPage})}">Supprimer</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+            <ul class="nav nav-pills">
+                <li th:each="page,status : ${pages}">
+                    <a th:href="@{/user/index(page=${status.index}, keyword=${keyword})}"
+                       th:class="${status.index==currentPage ? 'btn btn-primary me-1' : 'btn btn-outline-primary me-1'}"
+                       th:text="${status.index}"></a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+</body>
+</html>

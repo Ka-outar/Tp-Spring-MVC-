@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="template1">
+<body>
+<div layout:fragment="content">
+    <div class="card col-md-6 offset-md-3">
+        <div class="card-header">Nouveau Produit</div>
+        <div class="card-body">
+            <form th:action="@{/admin/save}" method="post">
+                <div class="mb-3">
+                    <label class="form-label">Nom :</label>
+                    <input type="text" name="name" class="form-control" th:value="${product.name}">
+                    <span class="text-danger" th:errors="${product.name}"></span>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Prix :</label>
+                    <input type="number" name="price" class="form-control" th:value="${product.price}">
+                    <span class="text-danger" th:errors="${product.price}"></span>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Quantité :</label>
+                    <input type="number" name="quantity" class="form-control" th:value="${product.quantity}">
+                    <span class="text-danger" th:errors="${product.quantity}"></span>
+                </div>
+                <button type="submit" class="btn btn-success">Enregistrer</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
